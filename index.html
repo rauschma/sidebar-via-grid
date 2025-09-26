@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Container query</title>
+  <link rel="stylesheet" href="reset.css">
+  <style>
+    body {
+      container-name: sidebar-layout-container;
+      container-type: inline-size;
+    }
+    .sidebar-layout {
+      display: grid;
+      grid-template-columns: 1fr 15rem;
+      grid-template-rows: 1fr;
+      grid-template-areas:
+        "main-col sidebar"
+      ;
+      @container sidebar-layout-container (width < 40rem) {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+          "main-col"
+          "sidebar"
+        ;
+      }
+    }
+    .main-col {
+      grid-area: main-col;
+      background: red;
+    }
+    .sidebar {
+      grid-area: sidebar;
+      background: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-layout">
+    <div class="main-col">
+      main-col
+      <ul>
+        <li>First</li>
+        <li>Second</li>
+        <li>Third</li>
+      </ul>
+    </div>
+    <div class="sidebar">
+      sidebar
+    </div>
+  </div>
+</body>
+</html>
